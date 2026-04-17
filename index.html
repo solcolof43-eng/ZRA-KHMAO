@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тендерный анализ рынка ЗРА — ХМАО</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    :root {
+      --color-bg: #f5f7fa;
+      --color-surface: #ffffff;
+      --color-text: #1a2035;
+      --color-text-muted: #5a6480;
+      --color-primary: #1e4799;
+      --color-primary-light: #e8eef8;
+      --color-accent: #f4801a;
+      --color-success: #2a8a52;
+      --color-warning: #d4860e;
+      --color-error: #c0392b;
+      --color-company-1: #1e4799;
+      --color-company-2: #3a67c1;
+      --color-company-3: #6f87b8;
+      --color-company-4: #f4801a;
+      --color-company-5: #2a8a52;
+      --color-company-6: #7c4dff;
+      --color-company-7: #0097a7;
+      --color-border: #dbe3f0;
+      --color-shadow: rgba(16, 35, 74, 0.08);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --radius-xl: 36px;
+      --container: 1380px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--container), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top right, rgba(244, 128, 26, 0.22), transparent 28%),
+        linear-gradient(135deg, #14356f 0%, #1e4799 50%, #234b8e 100%);
+      color: white;
+      padding: 56px 0 42px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(8px);
+      opacity: 0.16;
+    }
+
+    .hero::before {
+      width: 320px;
+      height: 320px;
+      right: -80px;
+      top: -100px;
+      background: #ffffff;
+    }
+
+    .hero::after {
+      width: 260px;
+      height: 260px;
+      left: -60px;
+      bottom: -120px;
+      background: #f4801a;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 28px;
+      align-items: end;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(34px, 4vw, 56px);
+      line-height: 1.06;
+      max-width: 860px;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 820px;
+      font-size: 16px;
+      color: rgba(255,255,255,0.86);
+    }
+
+    .glass-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .glass-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 18px 40px rgba(8, 21, 49, 0.18);
+      border-radius: var(--radius-md);
+      padding: 18px 18px 16px;
+      backdrop-filter: blur(16px);
+      min-height: 128px;
+    }
+
+    .glass-card .label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .glass-card .value {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .glass-card .note {
+      font-size: 13px;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(245, 247, 250, 0.88);
+      border-bottom: 1px solid rgba(30, 71, 153, 0.08);
+    }
+
+    .section-nav {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 14px 0;
+      scrollbar-width: thin;
+    }
+
+    .section-nav a {
+      white-space: nowrap;
+      font-size: 14px;
+      color: var(--color-text-muted);
+      padding: 10px 14px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      transition: 0.2s ease;
+    }
+
+    .section-nav a:hover {
+      color: var(--color-primary);
+      border-color: rgba(30, 71, 153, 0.24);
+      background: var(--color-primary-light);
+    }
+
+    main {
+      padding: 28px 0 60px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .kpi-card,
+    .panel,
+    .insight-card,
+    .table-card,
+    .chart-card,
+    .summary-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 14px 38px var(--color-shadow);
+    }
+
+    .kpi-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 176px;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      flex-shrink: 0;
+    }
+
+    .kpi-title {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 34px;
+      line-height: 1.05;
+      font-weight: 800;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .kpi-desc {
+      font-size: 14px;
+      color: var(--color-text-muted);
+    }
+
+    .section {
+      padding: 28px 0;
+      scroll-margin-top: 84px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .section-header p {
+      margin: 10px 0 0;
+      color: var(--color-text-muted);
+      max-width: 820px;
+      font-size: 15px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-primary);
+      background: var(--color-primary-light);
+      border-radius: 999px;
+      padding: 10px 14px;
+      white-space: nowrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .panel {
+      padding: 22px;
+    }
+
+    .panel h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .panel p {
+      margin: 0;
+      color: var(--color-text-muted);
+      font-size: 15px;
+    }
+
+    .chart-card {
+      padding: 20px;
+      min-height: 420px;
+    }
+
+    .chart-card h3,
+    .table-card h3,
+    .summary-card h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .chart-card p,
+    .table-card p,
+    .summary-card p {
+      margin-top: 0;
+      color: var(--color-text-muted);
+      font-size: 14px;
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 320px;
+    }
+
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .insight-card {
+      padding: 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      min-height: 150px;
+    }
+
+    .insight-card h4 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .insight-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--color-text-muted);
+    }
+
+    .table-card {
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--color-border);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    .data-table th {
+      color: var(--color-text-muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      background: #f8fafd;
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .summary-card {
+      padding: 22px;
+    }
+
+    .summary-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .summary-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .summary-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .summary-item strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .summary-item span {
+      color: var(--color-text-muted);
+      font-size: 14px;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, #ffffff, #f8fbff);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      font-size: 14px;
+    }
+
+    .metric-inline {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      background: #f9fbff;
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      margin: 8px 8px 0 0;
+    }
+
+    @media (max-width: 1180px) {
+      .hero-grid,
+      .grid-2,
+      .kpi-grid,
+      .grid-3 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 820px) {
+      .container { width: min(var(--container), calc(100% - 24px)); }
+      .hero { padding-top: 32px; }
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .glass-grid,
+      .insight-grid,
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .chart-wrap { height: 280px; }
+      .kpi-card { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow"><i data-lucide="shield-check"></i><span>Тендерный анализ рынка ЗРА | ХМАО | 2025 — 03.04.2026</span></div>
+        <h1>Запорно-регулирующая арматура: структура спроса, динамика закупок и особенности входа на рынок</h1>
+        <p>Дашборд построен исключительно по данным из предоставленного аналитического документа по тендерным выборкам Роснефти, ЛУКОЙЛа и Газпром нефти в ХМАО. Денежная оценка ограничена раскрытием НМЦК только в 2 процедурах, поэтому ключевой фокус сделан на количественной динамике, долях рынка и структуре спроса. [file:2]</p>
+      </div>
+      <div class="glass-grid">
+        <div class="glass-card">
+          <span class="label">Всего процедур</span>
+          <div class="value">134</div>
+          <div class="note">Охваченный период — 15 месяцев, средний темп 8,9 процедуры в месяц. [file:2]</div>
+        </div>
+        <div class="glass-card">
+          <span class="label">Лидер рынка</span>
+          <div class="value">89,6%</div>
+          <div class="note">Доля группы ПАО «НК «Роснефть» по числу процедур в выборке. [file:2]</div>
+        </div>
+        <div class="glass-card">
+          <span class="label">Темп 2026</span>
+          <div class="value">10,3</div>
+          <div class="note">Тендера в месяц в январе–марте 2026 против 8,6 в 2025 году. [file:2]</div>
+        </div>
+        <div class="glass-card">
+          <span class="label">Раскрытая НМЦК</span>
+          <div class="value">457,3 млн ₽</div>
+          <div class="note">Сумма раскрыта только по 2 процедурам Самотлорнефтегаза; полная денежная оценка рынка невозможна. [file:2]</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <div class="container">
+      <nav class="section-nav" aria-label="Навигация по разделам">
+        <a href="#leaders">Лидеры закупок</a>
+        <a href="#overall-dynamics">Общая динамика</a>
+        <a href="#customer-dynamics">Динамика по заказчикам</a>
+        <a href="#goals">Цели и предпосылки</a>
+        <a href="#top-positions">Топ-позиции</a>
+        <a href="#market-volume">Объем рынка</a>
+        <a href="#low-demand">Низкий спрос</a>
+        <a href="#specifics">Уникальность и выводы</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+      <section class="section" id="kpi-overview">
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-title">Процедур в 2025 году</div>
+                <div class="kpi-value">103</div>
+              </div>
+              <div class="icon-box"><i data-lucide="calendar-range"></i></div>
+            </div>
+            <div class="kpi-desc">Базовый полный год для сопоставления рыночной активности. [file:2]</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-title">Процедур в 2026 году</div>
+                <div class="kpi-value">31</div>
+              </div>
+              <div class="icon-box"><i data-lucide="activity"></i></div>
+            </div>
+            <div class="kpi-desc">Данные охватывают только январь — начало апреля 2026 года. [file:2]</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-title">Прогноз 2026</div>
+                <div class="kpi-value">≈123</div>
+              </div>
+              <div class="icon-box"><i data-lucide="trending-up"></i></div>
+            </div>
+            <div class="kpi-desc">Экстраполяция текущего темпа даёт рост примерно на 19% к факту 2025 года. [file:2]</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-title">Подготовительные процедуры</div>
+                <div class="kpi-value">≈74%</div>
+              </div>
+              <div class="icon-box"><i data-lucide="file-search"></i></div>
+            </div>
+            <div class="kpi-desc">Мониторинг цен и запрос ТКП доминируют в структуре типов процедур. [file:2]</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="leaders">
+        <div class="section-header">
+          <div>
+            <div class="section-badge"><i data-lucide="trophy"></i><span>1. Лидеры закупок</span></div>
+            <h2>Концентрация спроса сформирована одной группой</h2>
+            <p>Рынок закупок ЗРА в выборке высоко концентрирован: почти девять из десяти процедур приходятся на группу ПАО «НК «Роснефть», а внутри неё основным центром закупок выступает ООО «РН-Юганскнефтегаз». [file:2]</p>
+          </div>
+          <div>
+            <span class="metric-inline"><i data-lucide="building-2"></i> Роснефть: 120 процедур [file:2]</span>
+            <span class="metric-inline"><i data-lucide="factory"></i> РН-Юганскнефтегаз: 88 процедур [file:2]</span>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="chart-card">
+            <h3>Доля рынка по группам заказчиков</h3>
+            <p>Сравнение выполнено по числу инициированных процедур за весь охваченный период. [file:2]</p>
+            <div class="chart-wrap"><canvas id="marketShareChart"></canvas></div>
+          </article>
+          <article class="summary-card">
+            <h3>Ключевые наблюдения</h3>
+            <div class="summary-list">
+              <div class="summary-item">
+                <div class="icon-box"><i data-lucide="crown"></i></div>
+                <div><strong>Доминирование Роснефти</strong><span>На группу ПАО «НК «Роснефть» приходится 120 из 134 процедур, то есть около 89,6% всей выборки. [file:2]</span></div>
+              </div>
+              <div class="summary-item">
+                <div class="icon-box"><i data-lucide="network"></i></div>
+                <div><strong>Опорный актив</strong><span>ООО «РН-Юганскнефтегаз» формирует около 73% процедур внутри Роснефти и около 66% всего рынка. [file:2]</span></div>
+              </div>
+              <div class="summary-item">
+                <div class="icon-box"><i data-lucide="layers-3"></i></div>
+                <div><strong>Второй эшелон</strong><span>Конданефть, Няганьнефтегаз и Самотлорнефтегаз создают второй уровень спроса, но существенно уступают лидеру. [file:2]</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div style="height:18px"></div>
+        <article class="table-card">
+          <h3>Структура закупок по заказчикам</h3>
+          <p>Свод по группам заказчиков и дочерним обществам Роснефти. [file:2]</p>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Сегмент</th>
+                  <th>2025</th>
+                  <th>2026</th>
+                  <th>Всего</th>
+                  <th>Доля</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>ПАО «НК «Роснефть»</td><td>92</td><td>28</td><td>120</td><td>89,6%</td></tr>
+                <tr><td>ПАО «ЛУКОЙЛ»</td><td>10</td><td>2</td><td>12</td><td>8,9%</td></tr>
+                <tr><td>ПАО «Газпром нефть»</td><td>1</td><td>1</td><td>2</td><td>1,5%</td></tr>
+                <tr><td>ООО «РН-Юганскнефтегаз»</td><td>73</td><td>15</td><td>88</td><td>≈73% в группе Роснефть</td></tr>
+                <tr><td>АО «НК «Конданефть»</td><td>9</td><td>5</td><td>14</td><td>≈12% в группе Роснефть</td></tr>
+                <tr><td>АО «РН-Няганьнефтегаз»</td><td>6</td><td>1</td><td>7</td><td>≈6% в группе Роснефть</td></tr>
+                <tr><td>АО «Самотлорнефтегаз»</td><td>4</td><td>2</td><td>6</td><td>≈5% в группе Роснефть</td></tr>
+                <tr><td>ООО «РН-Уватнефтегаз»</td><td>0</td><td>3</td><td>3</td><td>≈2,5% в группе Роснефть</td></tr>
+                <tr><td>ООО «Соровскнефть»</td><td>0</td><td>2</td><td>2</td><td>≈1,5% в группе Роснефть</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="overall-dynamics">
+        <div class="section-header">
+          <div>
+            <div class="section-badge"><i data-lucide="line-chart"></i><span>2. Динамика закупок</span></div>
+            <h2>Рынок показывает ускорение по месячному темпу</h2>
+            <p>Абсолютное сравнение 2025 и 2026 годов некорректно из-за неполного периода 2026 года, поэтому основным индикатором выступает средний темп процедур в месяц. По этому показателю рынок вырос примерно на 20%. [file:2]</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="chart-card">
+            <h3>Количество процедур и годовой прогноз</h3>
+            <p>Факт 2025, факт I квартала 2026 и экстраполированный прогноз 2026. [file:2]</p>
+            <div class="chart-wrap"><canvas id="totalDynamicsChart"></canvas></div>
+          </article>
+          <article class="chart-card">
+            <h3>Сравнение месячного темпа</h3>
+            <p>Корректное сопоставление общей активности по годам. [file:2]</p>
+            <div class="chart-wrap"><canvas id="monthlyRateChart"></canvas></div>
+          </article>
+        </div>
+        <div style="height:18px"></div>
+        <div class="insight-grid">
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="arrow-up-right"></i></div>
+            <div>
+              <h4>Положительный тренд</h4>
+              <p>Средний темп вырос с 8,6 до 10,3 процедуры в месяц, что указывает на увеличение закупочной активности в начале 2026 года. [file:2]</p>
+            </div>
+          </article>
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="calculator"></i></div>
+            <div>
+              <h4>Прогнозный ориентир</h4>
+              <p>При сохранении текущего темпа годовой объём 2026 года оценивается примерно в 123 процедуры, то есть на 19% выше результата 2025 года. [file:2]</p>
+            </div>
+          </article>
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="clipboard-list"></i></div>
+            <div>
+              <h4>Влияние подготовительных процедур</h4>
+              <p>Рост активности может отражать не только реальный прирост поставок, но и более интенсивную практику мониторинга цен и запросов ТКП. [file:2]</p>
+            </div>
+          </article>
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="clock-3"></i></div>
+            <div>
+              <h4>Ограничение сопоставления</h4>
+              <p>Данные 2026 года охватывают только январь — начало апреля, поэтому абсолютные значения следует интерпретировать с осторожностью. [file:2]</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="customer-dynamics">
+        <div class="section-header">
+          <div>
+            <div class="section-badge"><i data-lucide="bar-chart-3"></i><span>3. Динамика по заказчикам</span></div>
+            <h2>Внутри Роснефти наблюдается перераспределение активности</h2>
+            <p>На уровне группы Роснефть ускоряется, но внутри контура часть активности смещается от Юганскнефтегаза к Конданефти, Самотлорнефтегазу и новым активным заказчикам 2026 года. ЛУКОЙЛ демонстрирует умеренное снижение, Газпром нефть сохраняет минимальный объём процедур. [file:2]</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="chart-card">
+            <h3>Годовая динамика по группам</h3>
+            <p>Фактическое число процедур в 2025 году и за январь–март 2026 года. [file:2]</p>
+            <div class="chart-wrap"><canvas id="customerGroupChart"></canvas></div>
+          </article>
+          <article class="chart-card">
+            <h3>Дочерние общества Роснефти</h3>
+            <p>Сравнение числа процедур по ДО за 2025 и 2026 годы. [file:2]</p>
+            <div class="chart-wrap"><canvas id="rosneftSubsChart"></canvas></div>
+          </article>
+        </div>
+        <div style="height:18px"></div>
+        <article class="table-card">
+          <h3>Интерпретация изменения темпа по основным заказчикам</h3>
+          <p>Оценка основана на сравнении среднемесячной интенсивности процедур. [file:2]</p>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Заказчик</th>
+                  <th>Факт / динамика</th>
+                  <th>Оценка изменения</th>
+                  <th>Комментарий</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ПАО «НК «Роснефть»</td>
+                  <td>92 → 28</td>
+                  <td><span class="tag">Рост темпа ≈ 21%</span></td>
+                  <td>Годовой прогноз по группе составляет около 112 процедур. [file:2]</td>
+                </tr>
+                <tr>
+                  <td>ООО «РН-Юганскнефтегаз»</td>
+                  <td>73 → 15</td>
+                  <td><span class="tag" style="background:#fff5f2;color:#c0392b;">Снижение ≈ 18%</span></td>
+                  <td>Снижение может быть связано с перераспределением части спроса на другие ДО. [file:2]</td>
+                </tr>
+                <tr>
+                  <td>АО «НК «Конданефть»</td>
+                  <td>9 → 5</td>
+                  <td><span class="tag" style="background:#edf8f1;color:#2a8a52;">Рост ≈ ×2,7</span></td>
+                  <td>Один из самых выраженных центров прироста активности. [file:2]</td>
+                </tr>
+                <tr>
+                  <td>АО «РН-Няганьнефтегаз»</td>
+                  <td>6 → 1</td>
+                  <td><span class="tag" style="background:#fff5f2;color:#c0392b;">Снижение ≈ 20%</span></td>
+                  <td>Активность заметно ниже среднемесячного уровня 2025 года. [file:2]</td>
+                </tr>
+                <tr>
+                  <td>АО «Самотлорнефтегаз»</td>
+                  <td>4 → 2</td>
+                  <td><span class="tag" style="background:#edf8f1;color:#2a8a52;">Рост ≈ ×2</span></td>
+                  <td>Поддерживается как поставочными, так и сервисными процедурами. [file:2]</td>
+                </tr>
+                <tr>
+                  <td>ООО «РН-Уватнефтегаз»</td>
+                  <td>0 → 3</td>
+                  <td><span class="tag" style="background:#edf8f1;color:#2a8a52;">Новый спрос</span></td>
+                  <td>Появление в выборке связано с поставками трубопроводной арматуры и ЗК. [file:2]</td>
+                </tr>
+                <tr>
+                  <td>ООО «Соровскнефть»</td>
+                  <td>0 → 2</td>
+                  <td><span class="tag" style="background:#edf8f1;color:#2a8a52;">Новый спрос</span></td>
+                  <td>В 2026 году появился самостоятельный спрос на устройства ФА для ЦПС. [file:2]</td>
+                </tr>
+                <tr>
+                  <td>ПАО «ЛУКОЙЛ»</td>
+                  <td>10 → 2</td>
+                  <td><span class="tag" style="background:#fff9ef;color:#d4860e;">Снижение ≈ 20%</span></td>
+                  <td>Характерен сентябрьский пик 2025 года при формировании потребности на следующий год. [file:2]</td>
+                </tr>
+                <tr>
+                  <td>ПАО «Газпром нефть»</td>
+                  <td>1 → 1</td>
+                  <td><span class="tag">Стабильно низко</span></td>
+                  <td>Обе процедуры относятся к сервисному, а не поставочному сегменту. [file:2]</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="goals">
+        <div class="section-header">
+          <div>
+            <div class="section-badge"><i data-lucide="target"></i><span>4. Цели и предпосылки</span></div>
+            <h2>Спрос формируется эксплуатацией, ремонтом и программами обустройства</h2>
+            <p>Содержание предметов закупок позволяет выделить четыре целевых кластера спроса и отдельный подготовительный слой процедур, который особенно характерен для Роснефти. [file:2]</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="settings-2"></i></div>
+            <div>
+              <h4>Эксплуатация и плановый ремонт</h4>
+              <p>Наиболее массивный кластер связан с заменой и обслуживанием оборудования действующих промысловых объектов, котельных и скважин. [file:2]</p>
+            </div>
+          </article>
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="folders"></i></div>
+            <div>
+              <h4>Годовая программа снабжения</h4>
+              <p>Для ЛУКОЙЛа характерно агрегирование потребности ТПП и запуск лотов по ЕТТ и типовым опросным листам. [file:2]</p>
+            </div>
+          </article>
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="drill"></i></div>
+            <div>
+              <h4>Ремонт фонда скважин</h4>
+              <p>Часть спроса поддерживается программами ЗБС, КРС и ТКРС, включая сервисные контракты на сопровождение и ремонт арматуры. [file:2]</p>
+            </div>
+          </article>
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="construction"></i></div>
+            <div>
+              <h4>Обустройство новых объектов</h4>
+              <p>Тендеры Уватнефтегаза и Соровскнефти сигнализируют о расширении инвестиционного периметра и спросе на новую арматуру. [file:2]</p>
+            </div>
+          </article>
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="search-check"></i></div>
+            <div>
+              <h4>Предшествующие процедуры</h4>
+              <p>Около 85% процедур Роснефти представлены мониторингом цен и запросом ТКП, то есть этапом сбора коммерческих предложений перед основной закупкой. [file:2]</p>
+            </div>
+          </article>
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="file-input"></i></div>
+            <div>
+              <h4>Эффект двойного учёта</h4>
+              <p>Часть зафиксированных процедур отражает подготовительный контур рынка и не эквивалентна финальному контрактованию поставки. [file:2]</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="top-positions">
+        <div class="section-header">
+          <div>
+            <div class="section-badge"><i data-lucide="package-search"></i><span>5. Топ-позиции</span></div>
+            <h2>Структуру спроса определяют задвижки, комплексные лоты ЗРА и клапанные позиции</h2>
+            <p>Наиболее часто встречающиеся номенклатурные группы выделены по числу упоминаний в документе. Там, где значения отмечены как приблизительные, в визуализации сохраняется именно эта фактическая оценка. [file:2]</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="chart-card">
+            <h3>Наиболее востребованные позиции</h3>
+            <p>Сравнение выполнено по числу упоминаний в выборке. [file:2]</p>
+            <div class="chart-wrap"><canvas id="topPositionsChart"></canvas></div>
+          </article>
+          <article class="table-card">
+            <h3>Топ номенклатуры</h3>
+            <p>Лидирующие позиции рынка и связанные заказчики. [file:2]</p>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Позиция</th>
+                    <th>Упоминания</th>
+                    <th>Ключевые заказчики</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Задвижки клиновые (ЗК)</td><td>≈30</td><td>РН-Юганскнефтегаз, РН-Уватнефтегаз, Конданефть</td></tr>
+                  <tr><td>Сборные лоты ЗРА</td><td>≈18</td><td>ЛУКОЙЛ-Западная Сибирь, РН-Юганскнефтегаз, Конданефть</td></tr>
+                  <tr><td>Клапаны обратные (КО/КОГ)</td><td>≈12</td><td>РН-Юганскнефтегаз</td></tr>
+                  <tr><td>Клапаны запорные / КЗР</td><td>≈10</td><td>РН-Юганскнефтегаз</td></tr>
+                  <tr><td>Краны шаровые</td><td>≈10</td><td>ЛУКОЙЛ, РН-Юганскнефтегаз, РН-Няганьнефтегаз</td></tr>
+                  <tr><td>Клапаны регулирующие (КР-П)</td><td>≈8</td><td>ЛУКОЙЛ, РН-Юганскнефтегаз</td></tr>
+                  <tr><td>Фонтанная арматура и ЗИП</td><td>≈7</td><td>Конданефть, Соровскнефть, Самотлорнефтегаз</td></tr>
+                  <tr><td>Клапаны предохранительные</td><td>≈6</td><td>ЛУКОЙЛ, РН-Юганскнефтегаз, РН-Няганьнефтегаз</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+        <div style="height:18px"></div>
+        <div class="insight-grid">
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="shield"></i></div>
+            <div>
+              <h4>Абсолютный лидер</h4>
+              <p>Задвижки клиновые — наиболее частотная позиция рынка, особенно в диапазоне Ду 150–500 мм и по давлениям 16, 25 и 40 МПа. [file:2]</p>
+            </div>
+          </article>
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="combine"></i></div>
+            <div>
+              <h4>Роль укрупнённых лотов</h4>
+              <p>Сборные лоты ЗРА занимают второе место и особенно характерны для ЛУКОЙЛа, где закупки консолидируются по ЕТТ. [file:2]</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="market-volume">
+        <div class="section-header">
+          <div>
+            <div class="section-badge"><i data-lucide="database"></i><span>6. Объем рынка</span></div>
+            <h2>Количественный объём рынка определён, стоимостный — только частично</h2>
+            <p>Документ позволяет уверенно оценить объём рынка по количеству процедур и по типам процедур, но не даёт полноценной денежной картины из-за нераскрытия НМЦК в 98,5% случаев. [file:2]</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="chart-card">
+            <h3>Распределение по типу процедуры</h3>
+            <p>Структура показывает преобладание подготовительного контура закупок. [file:2]</p>
+            <div class="chart-wrap"><canvas id="procedureTypeChart"></canvas></div>
+          </article>
+          <article class="summary-card">
+            <h3>Количественная рамка рынка</h3>
+            <div class="summary-list">
+              <div class="summary-item">
+                <div class="icon-box"><i data-lucide="hash"></i></div>
+                <div><strong>103 процедуры в 2025 году</strong><span>Полный год задаёт базовый уровень сравнения по рынку ЗРА в анализируемом периметре. [file:2]</span></div>
+              </div>
+              <div class="summary-item">
+                <div class="icon-box"><i data-lucide="hourglass"></i></div>
+                <div><strong>31 процедура в I квартале 2026</strong><span>Это соответствует среднему темпу 10,3 процедуры в месяц. [file:2]</span></div>
+              </div>
+              <div class="summary-item">
+                <div class="icon-box"><i data-lucide="banknote"></i></div>
+                <div><strong>457,3 млн руб. раскрытой НМЦК</strong><span>Сумма относится только к двум процедурам Самотлорнефтегаза и не отражает общий денежный объём рынка. [file:2]</span></div>
+              </div>
+              <div class="summary-item">
+                <div class="icon-box"><i data-lucide="eye-off"></i></div>
+                <div><strong>132 процедуры без НМЦК</strong><span>Нераскрытие стоимостных параметров исключает корректный расчёт полного денежного объёма. [file:2]</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div style="height:18px"></div>
+        <article class="table-card">
+          <h3>Раскрытые стоимостные процедуры</h3>
+          <p>Единственные случаи в документе, где можно оперировать фактической НМЦК. [file:2]</p>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Номер закупки</th>
+                  <th>Заказчик</th>
+                  <th>Предмет</th>
+                  <th>НМЦК, руб.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>РН50201425</td>
+                  <td>АО «Самотлорнефтегаз»</td>
+                  <td>Техническое сопровождение ННБ при реконструкции скважин методом ЗБС</td>
+                  <td>451 093 526,40</td>
+                </tr>
+                <tr>
+                  <td>РН50702427</td>
+                  <td>АО «Самотлорнефтегаз»</td>
+                  <td>Текущий ремонт запорной арматуры и предохранительных клапанов</td>
+                  <td>6 204 214,80</td>
+                </tr>
+                <tr>
+                  <td colspan="3"><strong>Итого раскрыто</strong></td>
+                  <td><strong>457 297 741,20</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="low-demand">
+        <div class="section-header">
+          <div>
+            <div class="section-badge"><i data-lucide="minimize-2"></i><span>7. Низкий спрос</span></div>
+            <h2>Низкочастотные позиции носят узкоспециализированный характер</h2>
+            <p>Позиции с 1–2 упоминаниями относятся к нишевым сценариям применения, узким технологическим задачам или специализированным средам эксплуатации. [file:2]</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="chart-card">
+            <h3>Позиции с минимальным спросом</h3>
+            <p>Визуализация отражает фактическое число упоминаний в документе. [file:2]</p>
+            <div class="chart-wrap"><canvas id="lowDemandChart"></canvas></div>
+          </article>
+          <article class="table-card">
+            <h3>Низкочастотная номенклатура</h3>
+            <p>Позиции, не формирующие массовый спрос. [file:2]</p>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Позиция</th>
+                    <th>Упоминаний</th>
+                    <th>Особенность</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Клапаны дыхательные (КДМ)</td><td>1</td><td>Точечный спрос для котельной инфраструктуры</td></tr>
+                  <tr><td>Штуцер регулируемый (ШР)</td><td>1</td><td>Специализированное применение</td></tr>
+                  <tr><td>Блокиратор ЗРА</td><td>1</td><td>Защитное / блокировочное устройство</td></tr>
+                  <tr><td>Изолирующие вставки с шаровыми кранами</td><td>1</td><td>Узкий объектный запрос</td></tr>
+                  <tr><td>Клапаны кислотные</td><td>1</td><td>Работа с агрессивными средами</td></tr>
+                  <tr><td>Клапаны типа КПЭ</td><td>1</td><td>Специфический технологический контур</td></tr>
+                  <tr><td>Мультиблок / электромагнитный клапан</td><td>2</td><td>Автоматизация систем газоподготовки</td></tr>
+                  <tr><td>Клапан стопорный СКВ</td><td>2</td><td>Нишевая эксплуатационная задача</td></tr>
+                  <tr><td>Затворы дисковые</td><td>2</td><td>Есть в ЕТТ, но занимают малую долю в спросе</td></tr>
+                  <tr><td>Устройства пробозаборные ЩПУ</td><td>2</td><td>Измерительное оборудование для отбора проб</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+        <div style="height:18px"></div>
+        <div class="insight-grid">
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="filter"></i></div>
+            <div>
+              <h4>Спрос не массовый, а целевой</h4>
+              <p>Низкочастотные позиции не являются индикатором отсутствия потребности, а отражают высокую специализацию задачи и объекта. [file:2]</p>
+            </div>
+          </article>
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="wrench"></i></div>
+            <div>
+              <h4>Сервисный сегмент ограничен</h4>
+              <p>Сервисные услуги занимают около 7 процедур из 134, то есть примерно 5% выборки; рынок в основном остаётся поставочным. [file:2]</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="specifics">
+        <div class="section-header">
+          <div>
+            <div class="section-badge"><i data-lucide="shield-alert"></i><span>8. Уникальность и выводы</span></div>
+            <h2>Рынок технологически сложный и требует квалификационного доступа</h2>
+            <p>Специфика закупок ЗРА в ХМАО определяется климатом, требованиями к материалам и давлению, корпоративными ЕТТ и высоким уровнем концентрации спроса у ограниченного круга заказчиков. [file:2]</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="snowflake"></i></div>
+            <div>
+              <h4>Холодостойкое исполнение</h4>
+              <p>Преобладают исполнения Х, ХЛ и УХЛ1; поставщик должен подтверждать пригодность продукции к экстремально низким температурам региона. [file:2]</p>
+            </div>
+          </article>
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="flask-conical"></i></div>
+            <div>
+              <h4>Материалы и среды</h4>
+              <p>Спецификации содержат требования к стали 09Г2С и стойкости к средам типа «нефть + пластовая вода + возможный H2S». [file:2]</p>
+            </div>
+          </article>
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="gauge"></i></div>
+            <div>
+              <h4>Высокие давления и широкий Ду</h4>
+              <p>В документе встречаются давления 16, 25, 40 и даже 250 МПа, а диапазон диаметров идёт от менее 50 мм до Ду 500 мм. [file:2]</p>
+            </div>
+          </article>
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="cpu"></i></div>
+            <div>
+              <h4>Разнообразие приводов</h4>
+              <p>Спрос охватывает ручные, электрические и пневматические приводы, что повышает требования к номенклатурному охвату поставщика. [file:2]</p>
+            </div>
+          </article>
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="badge-check"></i></div>
+            <div>
+              <h4>Барьер квалификации</h4>
+              <p>Для полноценной работы на рынке критично попасть в контур квалифицированных поставщиков Роснефти и соответствовать ЕТТ ЛУКОЙЛа. [file:2]</p>
+            </div>
+          </article>
+          <article class="insight-card">
+            <div class="icon-box"><i data-lucide="hard-hat"></i></div>
+            <div>
+              <h4>Допуски и спецкомпетенции</h4>
+              <p>Ряд сервисных работ выполняется на действующих скважинах под давлением и требует допусков Ростехнадзора, аттестованного персонала и специального инструмента. [file:2]</p>
+            </div>
+          </article>
+        </div>
+        <div style="height:18px"></div>
+        <article class="summary-card">
+          <h3>Итоговая интерпретация рынка</h3>
+          <div class="summary-list">
+            <div class="summary-item">
+              <div class="icon-box"><i data-lucide="pie-chart"></i></div>
+              <div><strong>Рынок концентрирован</strong><span>Ключевой объём спроса сосредоточен у Роснефти, поэтому стратегия входа должна строиться через работу с её закупочным контуром. [file:2]</span></div>
+            </div>
+            <div class="summary-item">
+              <div class="icon-box"><i data-lucide="trending-up"></i></div>
+              <div><strong>Рынок растущий по интенсивности</strong><span>В начале 2026 года зафиксировано ускорение темпа процедур, что поддерживает ожидание роста годового объёма. [file:2]</span></div>
+            </div>
+            <div class="summary-item">
+              <div class="icon-box"><i data-lucide="package"></i></div>
+              <div><strong>Спрос опирается на массовую номенклатуру</strong><span>Основной поток формируют клиновые задвижки, сборные лоты ЗРА, обратные и регулирующие клапаны. [file:2]</span></div>
+            </div>
+            <div class="summary-item">
+              <div class="icon-box"><i data-lucide="lock"></i></div>
+              <div><strong>Порог входа высокий</strong><span>Сертификация, холодостойкое исполнение, соответствие ЕТТ и наличие сервисных допусков ограничивают круг новых участников. [file:2]</span></div>
+            </div>
+          </div>
+        </article>
+
+        <div class="footer-note">
+          Методологическое замечание: все выводы, графики и таблицы в дашборде построены исключительно на фактах, числах и формулировках из предоставленного документа. Там, где документ использует приближённые значения, визуализация сохраняет эту степень точности без искусственного уточнения. [file:2]
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const axisColor = '#5a6480';
+    const gridColor = 'rgba(90, 100, 128, 0.16)';
+    const fontFamily = 'Inter';
+    const headingFont = 'Montserrat';
+
+    Chart.defaults.font.family = fontFamily;
+    Chart.defaults.color = axisColor;
+    Chart.defaults.plugins.legend.labels.usePointStyle = true;
+    Chart.defaults.plugins.legend.labels.boxWidth = 10;
+    Chart.defaults.plugins.legend.labels.boxHeight = 10;
+    Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(26, 32, 53, 0.92)';
+    Chart.defaults.plugins.tooltip.padding = 12;
+    Chart.defaults.plugins.tooltip.cornerRadius = 10;
+    Chart.defaults.plugins.tooltip.titleFont = { family: headingFont, weight: '700' };
+    Chart.defaults.plugins.tooltip.bodyFont = { family: fontFamily };
+
+    const commonScales = {
+      x: {
+        grid: { color: gridColor, drawBorder: false },
+        ticks: { color: axisColor }
+      },
+      y: {
+        grid: { color: gridColor, drawBorder: false },
+        ticks: { color: axisColor },
+        beginAtZero: true
+      }
+    };
+
+    new Chart(document.getElementById('marketShareChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['ПАО «НК «Роснефть»', 'ПАО «ЛУКОЙЛ»', 'ПАО «Газпром нефть»'],
+        datasets: [{
+          data: [120, 12, 2],
+          backgroundColor: ['#1e4799', '#f4801a', '#2a8a52'],
+          borderColor: '#ffffff',
+          borderWidth: 4,
+          hoverOffset: 8
+        }]
+      },
+      options: {
+        maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('totalDynamicsChart'), {
+      type: 'bar',
+      data: {
+        labels: ['2025 факт', '2026 факт (янв.–март)', '2026 прогноз'],
+        datasets: [{
+          label: 'Количество процедур',
+          data: [103, 31, 123],
+          backgroundColor: ['#1e4799', '#6f87b8', '#f4801a'],
+          borderRadius: 10,
+          maxBarThickness: 62
+        }]
+      },
+      options: {
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: commonScales
+      }
+    });
+
+    new Chart(document.getElementById('monthlyRateChart'), {
+      type: 'line',
+      data: {
+        labels: ['2025', '2026 (I кв.)'],
+        datasets: [{
+          label: 'Тендеров в месяц',
+          data: [8.6, 10.3],
+          borderColor: '#1e4799',
+          backgroundColor: 'rgba(30, 71, 153, 0.12)',
+          fill: true,
+          tension: 0.32,
+          pointRadius: 5,
+          pointHoverRadius: 6,
+          pointBackgroundColor: '#f4801a'
+        }]
+      },
+      options: {
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: commonScales
+      }
+    });
+
+    new Chart(document.getElementById('customerGroupChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Роснефть', 'ЛУКОЙЛ', 'Газпром нефть'],
+        datasets: [
+          {
+            label: '2025',
+            data: [92, 10, 1],
+            backgroundColor: '#1e4799',
+            borderRadius: 8
+          },
+          {
+            label: '2026 (янв.–март)',
+            data: [28, 2, 1],
+            backgroundColor: '#f4801a',
+            borderRadius: 8
+          }
+        ]
+      },
+      options: {
+        maintainAspectRatio: false,
+        scales: commonScales
+      }
+    });
+
+    new Chart(document.getElementById('rosneftSubsChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Юганскнефтегаз', 'Конданефть', 'Няганьнефтегаз', 'Самотлорнефтегаз', 'Уватнефтегаз', 'Соровскнефть'],
+        datasets: [
+          {
+            label: '2025',
+            data: [73, 9, 6, 4, 0, 0],
+            backgroundColor: '#3a67c1',
+            borderRadius: 8
+          },
+          {
+            label: '2026 (янв.–март)',
+            data: [15, 5, 1, 2, 3, 2],
+            backgroundColor: '#2a8a52',
+            borderRadius: 8
+          }
+        ]
+      },
+      options: {
+        maintainAspectRatio: false,
+        scales: commonScales
+      }
+    });
+
+    new Chart(document.getElementById('topPositionsChart'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'Задвижки клиновые',
+          'Сборные лоты ЗРА',
+          'Клапаны обратные',
+          'Клапаны запорные / КЗР',
+          'Краны шаровые',
+          'Клапаны регулирующие',
+          'Фонтанная арматура и ЗИП',
+          'Клапаны предохранительные'
+        ],
+        datasets: [{
+          label: 'Упоминаний',
+          data: [30, 18, 12, 10, 10, 8, 7, 6],
+          backgroundColor: ['#1e4799','#3a67c1','#6f87b8','#f4801a','#2a8a52','#7c4dff','#0097a7','#d4860e'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: commonScales
+      }
+    });
+
+    new Chart(document.getElementById('procedureTypeChart'), {
+      type: 'pie',
+      data: {
+        labels: [
+          'Мониторинг цен / Запрос ТКП',
+          'Запрос цен',
+          'Запрос предложений',
+          'Запрос оферт',
+          'Тендер ЛУКОЙЛ',
+          'Двухэтапный / попозиционный'
+        ],
+        datasets: [{
+          data: [100, 13, 8, 6, 4, 2],
+          backgroundColor: ['#1e4799','#3a67c1','#6f87b8','#f4801a','#2a8a52','#7c4dff'],
+          borderColor: '#ffffff',
+          borderWidth: 3
+        }]
+      },
+      options: {
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } }
+      }
+    });
+
+    new Chart(document.getElementById('lowDemandChart'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'КДМ',
+          'ШР',
+          'Блокиратор ЗРА',
+          'Изолирующие вставки',
+          'Клапаны кислотные',
+          'Клапаны КПЭ',
+          'Мультиблок / эл. клапан',
+          'Клапан стопорный СКВ',
+          'Затворы дисковые',
+          'ЩПУ'
+        ],
+        datasets: [{
+          label: 'Упоминаний',
+          data: [1,1,1,1,1,1,2,2,2,2],
+          backgroundColor: ['#6f87b8','#6f87b8','#6f87b8','#6f87b8','#6f87b8','#6f87b8','#f4801a','#f4801a','#f4801a','#f4801a'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: commonScales
+      }
+    });
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
